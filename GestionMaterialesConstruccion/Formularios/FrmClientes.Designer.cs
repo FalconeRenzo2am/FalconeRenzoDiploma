@@ -90,6 +90,7 @@ namespace GestionMaterialesConstruccion.Formularios
             //
             this.txtDni.Location = new System.Drawing.Point(120, 87);
             this.txtDni.Size = new System.Drawing.Size(200, 23);
+            this.txtDni.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSoloNumeros_KeyPress);
             //
             // lblTelefono
             //
@@ -101,6 +102,7 @@ namespace GestionMaterialesConstruccion.Formularios
             //
             this.txtTelefono.Location = new System.Drawing.Point(120, 122);
             this.txtTelefono.Size = new System.Drawing.Size(200, 23);
+            this.txtTelefono.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSoloNumeros_KeyPress);
             //
             // lblEmail
             //

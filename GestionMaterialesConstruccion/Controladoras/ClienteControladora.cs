@@ -69,6 +69,15 @@ namespace GestionMaterialesConstruccion.Controladoras
             {
                 throw new ArgumentException("Nombre, apellido y DNI son obligatorios.");
             }
+
+            if (!Validaciones.EsNumerico(cliente.Dni))
+                throw new ArgumentException("El DNI debe contener solo números.");
+
+            if (!string.IsNullOrWhiteSpace(cliente.Telefono) && !Validaciones.EsNumerico(cliente.Telefono))
+                throw new ArgumentException("El teléfono debe contener solo números.");
+
+            if (!string.IsNullOrWhiteSpace(cliente.Email) && !Validaciones.EsEmailValido(cliente.Email))
+                throw new ArgumentException("El email debe contener un '@' y un '.com'.");
         }
     }
 }

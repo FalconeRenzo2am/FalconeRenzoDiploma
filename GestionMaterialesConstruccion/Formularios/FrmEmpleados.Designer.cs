@@ -96,6 +96,7 @@ namespace GestionMaterialesConstruccion.Formularios
             //
             this.txtDni.Location = new System.Drawing.Point(120, 87);
             this.txtDni.Size = new System.Drawing.Size(200, 23);
+            this.txtDni.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtSoloNumeros_KeyPress);
             //
             // lblLegajo
             //

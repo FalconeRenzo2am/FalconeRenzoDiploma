@@ -41,6 +41,13 @@ namespace GestionMaterialesConstruccion.Formularios
             AplicarFiltro();
         }
 
+        private void txtSoloNumeros_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Solo permite dígitos y teclas de control (como Backspace).
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
+        }
+
         private void lstClientes_SelectedIndexChanged(object sender, EventArgs e)
         {
             clienteSeleccionado = lstClientes.SelectedItem as Cliente;
