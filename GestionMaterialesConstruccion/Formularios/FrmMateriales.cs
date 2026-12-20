@@ -4,7 +4,7 @@ using GestionMaterialesConstruccion.Modelos;
 namespace GestionMaterialesConstruccion.Formularios
 {
     /// <summary>
-    /// R02 - Gestionar Materiales.
+    /// R02 - Gestionar Materiales. El código es automático (MAT-0001, ...).
     /// </summary>
     public partial class FrmMateriales : Form
     {
@@ -21,9 +21,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             materiales = controladora.ObtenerTodos();
-            lstMateriales.DataSource = null;
-            lstMateriales.DataSource = materiales;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtrados = string.IsNullOrEmpty(texto)
+                ? materiales
+                : materiales.Where(m => m.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstMateriales.DataSource = null;
+            lstMateriales.DataSource = filtrados;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstMateriales_SelectedIndexChanged(object sender, EventArgs e)
@@ -32,7 +47,6 @@ namespace GestionMaterialesConstruccion.Formularios
             if (materialSeleccionado == null) return;
 
             txtNombre.Text = materialSeleccionado.Nombre;
-            txtCodigo.Text = materialSeleccionado.Codigo;
             numCantidad.Value = materialSeleccionado.Cantidad;
             txtTipo.Text = materialSeleccionado.Tipo;
             numStockMinimo.Value = materialSeleccionado.StockMinimo;
@@ -52,7 +66,6 @@ namespace GestionMaterialesConstruccion.Formularios
                 var material = new Material
                 {
                     Nombre = txtNombre.Text.Trim(),
-                    Codigo = txtCodigo.Text.Trim(),
                     Cantidad = (int)numCantidad.Value,
                     Tipo = txtTipo.Text.Trim(),
                     StockMinimo = (int)numStockMinimo.Value,
@@ -79,7 +92,6 @@ namespace GestionMaterialesConstruccion.Formularios
             try
             {
                 materialSeleccionado.Nombre = txtNombre.Text.Trim();
-                materialSeleccionado.Codigo = txtCodigo.Text.Trim();
                 materialSeleccionado.Cantidad = (int)numCantidad.Value;
                 materialSeleccionado.Tipo = txtTipo.Text.Trim();
                 materialSeleccionado.StockMinimo = (int)numStockMinimo.Value;
@@ -128,7 +140,6 @@ namespace GestionMaterialesConstruccion.Formularios
             materialSeleccionado = null;
             lstMateriales.ClearSelected();
             txtNombre.Clear();
-            txtCodigo.Clear();
             numCantidad.Value = 0;
             txtTipo.Clear();
             numStockMinimo.Value = 5;

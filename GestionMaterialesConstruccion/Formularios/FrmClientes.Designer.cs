@@ -19,14 +19,13 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.TextBox txtApellido;
         private System.Windows.Forms.Label lblDni;
         private System.Windows.Forms.TextBox txtDni;
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label lblTelefono;
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Label lblEmail;
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.Label lblDireccion;
         private System.Windows.Forms.TextBox txtDireccion;
+        private System.Windows.Forms.TextBox txtBuscar;
         private System.Windows.Forms.ListBox lstClientes;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnModificar;
@@ -43,14 +42,13 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtApellido = new System.Windows.Forms.TextBox();
             this.lblDni = new System.Windows.Forms.Label();
             this.txtDni = new System.Windows.Forms.TextBox();
-            this.lblCodigo = new System.Windows.Forms.Label();
-            this.txtCodigo = new System.Windows.Forms.TextBox();
             this.lblTelefono = new System.Windows.Forms.Label();
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.lblEmail = new System.Windows.Forms.Label();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblDireccion = new System.Windows.Forms.Label();
             this.txtDireccion = new System.Windows.Forms.TextBox();
+            this.txtBuscar = new System.Windows.Forms.TextBox();
             this.lstClientes = new System.Windows.Forms.ListBox();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -93,54 +91,50 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtDni.Location = new System.Drawing.Point(120, 87);
             this.txtDni.Size = new System.Drawing.Size(200, 23);
             //
-            // lblCodigo
-            //
-            this.lblCodigo.Location = new System.Drawing.Point(20, 125);
-            this.lblCodigo.Size = new System.Drawing.Size(90, 23);
-            this.lblCodigo.Text = "Codigo";
-            //
-            // txtCodigo
-            //
-            this.txtCodigo.Location = new System.Drawing.Point(120, 122);
-            this.txtCodigo.Size = new System.Drawing.Size(200, 23);
-            //
             // lblTelefono
             //
-            this.lblTelefono.Location = new System.Drawing.Point(20, 160);
+            this.lblTelefono.Location = new System.Drawing.Point(20, 125);
             this.lblTelefono.Size = new System.Drawing.Size(90, 23);
             this.lblTelefono.Text = "Teléfono";
             //
             // txtTelefono
             //
-            this.txtTelefono.Location = new System.Drawing.Point(120, 157);
+            this.txtTelefono.Location = new System.Drawing.Point(120, 122);
             this.txtTelefono.Size = new System.Drawing.Size(200, 23);
             //
             // lblEmail
             //
-            this.lblEmail.Location = new System.Drawing.Point(20, 195);
+            this.lblEmail.Location = new System.Drawing.Point(20, 160);
             this.lblEmail.Size = new System.Drawing.Size(90, 23);
             this.lblEmail.Text = "Email";
             //
             // txtEmail
             //
-            this.txtEmail.Location = new System.Drawing.Point(120, 192);
+            this.txtEmail.Location = new System.Drawing.Point(120, 157);
             this.txtEmail.Size = new System.Drawing.Size(200, 23);
             //
             // lblDireccion
             //
-            this.lblDireccion.Location = new System.Drawing.Point(20, 230);
+            this.lblDireccion.Location = new System.Drawing.Point(20, 195);
             this.lblDireccion.Size = new System.Drawing.Size(90, 23);
             this.lblDireccion.Text = "Dirección";
             //
             // txtDireccion
             //
-            this.txtDireccion.Location = new System.Drawing.Point(120, 227);
+            this.txtDireccion.Location = new System.Drawing.Point(120, 192);
             this.txtDireccion.Size = new System.Drawing.Size(200, 23);
+            //
+            // txtBuscar
+            //
+            this.txtBuscar.Location = new System.Drawing.Point(360, 17);
+            this.txtBuscar.Size = new System.Drawing.Size(320, 23);
+            this.txtBuscar.PlaceholderText = "Buscar...";
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
             //
             // lstClientes
             //
-            this.lstClientes.Location = new System.Drawing.Point(360, 17);
-            this.lstClientes.Size = new System.Drawing.Size(320, 233);
+            this.lstClientes.Location = new System.Drawing.Point(360, 48);
+            this.lstClientes.Size = new System.Drawing.Size(320, 202);
             this.lstClientes.SelectedIndexChanged += new System.EventHandler(this.lstClientes_SelectedIndexChanged);
             //
             // btnAceptar
@@ -198,14 +192,13 @@ namespace GestionMaterialesConstruccion.Formularios
             this.Controls.Add(this.txtApellido);
             this.Controls.Add(this.lblDni);
             this.Controls.Add(this.txtDni);
-            this.Controls.Add(this.lblCodigo);
-            this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.lblTelefono);
             this.Controls.Add(this.txtTelefono);
             this.Controls.Add(this.lblEmail);
             this.Controls.Add(this.txtEmail);
             this.Controls.Add(this.lblDireccion);
             this.Controls.Add(this.txtDireccion);
+            this.Controls.Add(this.txtBuscar);
             this.Controls.Add(this.lstClientes);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnModificar);

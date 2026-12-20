@@ -39,12 +39,11 @@ namespace GestionMaterialesConstruccion.Controladoras
             ValidarDatos(venta);
 
             using var contexto = ConexionBD.Instancia.CrearContexto();
-            if (contexto.Ventas.Any(v => v.Codigo == venta.Codigo))
-                throw new InvalidOperationException("Ya existe una venta con ese código.");
-
             if (!contexto.Clientes.Any(c => c.Id == venta.ClienteId))
                 throw new InvalidOperationException("Debe seleccionar un cliente válido.");
 
+            // El código se genera automáticamente (VEN-0001, VEN-0002, ...).
+            venta.Codigo = GeneradorCodigo.Siguiente("VEN", contexto.Ventas.Select(v => v.Codigo).ToList());
             venta.PrecioTotal = 0;
             contexto.Ventas.Add(venta);
             contexto.SaveChanges();
@@ -59,10 +58,7 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("La venta seleccionada ya no existe.");
 
-            if (contexto.Ventas.Any(v => v.Codigo == venta.Codigo && v.Id != venta.Id))
-                throw new InvalidOperationException("Ya existe otra venta con ese código.");
-
-            existente.Codigo = venta.Codigo;
+            // El código es automático y no se modifica.
             existente.Fecha = venta.Fecha;
             existente.Detalle = venta.Detalle;
             existente.ClienteId = venta.ClienteId;
@@ -105,8 +101,8 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (material == null)
                 throw new InvalidOperationException("Debe seleccionar un material válido.");
 
-            if (contexto.DetallesVenta.Any(d => d.Codigo == detalle.Codigo))
-                throw new InvalidOperationException("Ya existe un detalle con ese código.");
+            // El código del detalle se genera automáticamente (DV-0001, DV-0002, ...).
+            detalle.Codigo = GeneradorCodigo.Siguiente("DV", contexto.DetallesVenta.Select(d => d.Codigo).ToList());
 
             // Regla de negocio: no se puede vender más de lo que hay en stock.
             if (material.Cantidad < detalle.Cantidad)
@@ -132,9 +128,6 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("El detalle seleccionado ya no existe.");
 
-            if (contexto.DetallesVenta.Any(d => d.Codigo == detalle.Codigo && d.Id != detalle.Id))
-                throw new InvalidOperationException("Ya existe otro detalle con ese código.");
-
             // Se devuelve al stock lo que la línea anterior había descontado...
             var materialAnterior = contexto.Materiales.Find(existente.MaterialId);
             if (materialAnterior != null)
@@ -151,7 +144,7 @@ namespace GestionMaterialesConstruccion.Controladoras
 
             materialNuevo.Cantidad -= detalle.Cantidad;
 
-            existente.Codigo = detalle.Codigo;
+            // El código es automático y no se modifica.
             existente.MaterialId = detalle.MaterialId;
             existente.Cantidad = detalle.Cantidad;
             existente.PrecioParcial = detalle.PrecioParcial;
@@ -192,18 +185,12 @@ namespace GestionMaterialesConstruccion.Controladoras
 
         private static void ValidarDatos(Venta venta)
         {
-            if (string.IsNullOrWhiteSpace(venta.Codigo))
-                throw new ArgumentException("El código de la venta es obligatorio.");
-
             if (venta.ClienteId <= 0)
                 throw new ArgumentException("Debe seleccionar un cliente.");
         }
 
         private static void ValidarDetalle(DetalleVenta detalle)
         {
-            if (string.IsNullOrWhiteSpace(detalle.Codigo))
-                throw new ArgumentException("El código del detalle es obligatorio.");
-
             if (detalle.MaterialId <= 0)
                 throw new ArgumentException("Debe seleccionar un material.");
 

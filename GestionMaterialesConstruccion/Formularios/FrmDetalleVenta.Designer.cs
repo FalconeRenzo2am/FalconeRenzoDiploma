@@ -17,8 +17,6 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.ComboBox cmbMaterial;
         private System.Windows.Forms.Label lblCantidad;
         private System.Windows.Forms.NumericUpDown numCantidad;
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label lblPrecioParcial;
         private System.Windows.Forms.NumericUpDown numPrecioParcial;
         private System.Windows.Forms.Label lblPrecioPorUnidadTitulo;
@@ -37,8 +35,6 @@ namespace GestionMaterialesConstruccion.Formularios
             cmbMaterial = new ComboBox();
             lblCantidad = new Label();
             numCantidad = new NumericUpDown();
-            lblCodigo = new Label();
-            txtCodigo = new TextBox();
             lblPrecioParcial = new Label();
             numPrecioParcial = new NumericUpDown();
             lblPrecioPorUnidadTitulo = new Label();
@@ -87,24 +83,9 @@ namespace GestionMaterialesConstruccion.Formularios
             numCantidad.TabIndex = 3;
             numCantidad.ValueChanged += numCantidadOPrecioParcial_ValueChanged;
             //
-            // lblCodigo
-            //
-            lblCodigo.Location = new Point(20, 90);
-            lblCodigo.Name = "lblCodigo";
-            lblCodigo.Size = new Size(90, 23);
-            lblCodigo.TabIndex = 4;
-            lblCodigo.Text = "Codigo";
-            //
-            // txtCodigo
-            //
-            txtCodigo.Location = new Point(120, 87);
-            txtCodigo.Name = "txtCodigo";
-            txtCodigo.Size = new Size(200, 23);
-            txtCodigo.TabIndex = 5;
-            //
             // lblPrecioParcial
             //
-            lblPrecioParcial.Location = new Point(20, 125);
+            lblPrecioParcial.Location = new Point(20, 90);
             lblPrecioParcial.Name = "lblPrecioParcial";
             lblPrecioParcial.Size = new Size(90, 23);
             lblPrecioParcial.TabIndex = 6;
@@ -113,7 +94,7 @@ namespace GestionMaterialesConstruccion.Formularios
             // numPrecioParcial
             //
             numPrecioParcial.DecimalPlaces = 2;
-            numPrecioParcial.Location = new Point(120, 122);
+            numPrecioParcial.Location = new Point(120, 87);
             numPrecioParcial.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
             numPrecioParcial.Name = "numPrecioParcial";
             numPrecioParcial.Size = new Size(200, 23);
@@ -122,7 +103,7 @@ namespace GestionMaterialesConstruccion.Formularios
             //
             // lblPrecioPorUnidadTitulo
             //
-            lblPrecioPorUnidadTitulo.Location = new Point(20, 160);
+            lblPrecioPorUnidadTitulo.Location = new Point(20, 125);
             lblPrecioPorUnidadTitulo.Name = "lblPrecioPorUnidadTitulo";
             lblPrecioPorUnidadTitulo.Size = new Size(90, 23);
             lblPrecioPorUnidadTitulo.TabIndex = 15;
@@ -131,7 +112,7 @@ namespace GestionMaterialesConstruccion.Formularios
             // lblPrecioPorUnidad
             //
             lblPrecioPorUnidad.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblPrecioPorUnidad.Location = new Point(120, 160);
+            lblPrecioPorUnidad.Location = new Point(120, 125);
             lblPrecioPorUnidad.Name = "lblPrecioPorUnidad";
             lblPrecioPorUnidad.Size = new Size(200, 23);
             lblPrecioPorUnidad.TabIndex = 16;
@@ -211,8 +192,6 @@ namespace GestionMaterialesConstruccion.Formularios
             Controls.Add(cmbMaterial);
             Controls.Add(lblCantidad);
             Controls.Add(numCantidad);
-            Controls.Add(lblCodigo);
-            Controls.Add(txtCodigo);
             Controls.Add(lblPrecioParcial);
             Controls.Add(numPrecioParcial);
             Controls.Add(lblPrecioPorUnidadTitulo);

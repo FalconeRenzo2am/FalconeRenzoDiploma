@@ -46,7 +46,6 @@ namespace GestionMaterialesConstruccion.Formularios
 
             cmbMaterial.SelectedValue = detalleSeleccionado.MaterialId;
             numCantidad.Value = detalleSeleccionado.Cantidad;
-            txtCodigo.Text = detalleSeleccionado.Codigo;
             numPrecioParcial.Value = detalleSeleccionado.PrecioParcial;
         }
 
@@ -62,7 +61,6 @@ namespace GestionMaterialesConstruccion.Formularios
             {
                 var detalle = new DetalleCompra
                 {
-                    Codigo = txtCodigo.Text.Trim(),
                     MaterialId = (cmbMaterial.SelectedItem as Material)?.Id ?? 0,
                     Cantidad = (int)numCantidad.Value,
                     PrecioParcial = numPrecioParcial.Value
@@ -88,7 +86,6 @@ namespace GestionMaterialesConstruccion.Formularios
 
             try
             {
-                detalleSeleccionado.Codigo = txtCodigo.Text.Trim();
                 detalleSeleccionado.MaterialId = (cmbMaterial.SelectedItem as Material)?.Id ?? 0;
                 detalleSeleccionado.Cantidad = (int)numCantidad.Value;
                 detalleSeleccionado.PrecioParcial = numPrecioParcial.Value;
@@ -140,7 +137,6 @@ namespace GestionMaterialesConstruccion.Formularios
             if (cmbMaterial.Items.Count > 0)
                 cmbMaterial.SelectedIndex = -1;
             numCantidad.Value = 0;
-            txtCodigo.Clear();
             numPrecioParcial.Value = 0;
             lblMensaje.Text = string.Empty;
         }

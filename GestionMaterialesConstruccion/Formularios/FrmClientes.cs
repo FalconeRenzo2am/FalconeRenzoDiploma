@@ -4,7 +4,7 @@ using GestionMaterialesConstruccion.Modelos;
 namespace GestionMaterialesConstruccion.Formularios
 {
     /// <summary>
-    /// R06 - Gestionar Clientes.
+    /// R06 - Gestionar Clientes. El código es automático (CLI-0001, ...).
     /// </summary>
     public partial class FrmClientes : Form
     {
@@ -21,9 +21,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             clientes = controladora.ObtenerTodos();
-            lstClientes.DataSource = null;
-            lstClientes.DataSource = clientes;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtrados = string.IsNullOrEmpty(texto)
+                ? clientes
+                : clientes.Where(c => c.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstClientes.DataSource = null;
+            lstClientes.DataSource = filtrados;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstClientes_SelectedIndexChanged(object sender, EventArgs e)
@@ -34,7 +49,6 @@ namespace GestionMaterialesConstruccion.Formularios
             txtNombre.Text = clienteSeleccionado.Nombre;
             txtApellido.Text = clienteSeleccionado.Apellido;
             txtDni.Text = clienteSeleccionado.Dni;
-            txtCodigo.Text = clienteSeleccionado.Codigo;
             txtTelefono.Text = clienteSeleccionado.Telefono;
             txtEmail.Text = clienteSeleccionado.Email;
             txtDireccion.Text = clienteSeleccionado.Direccion;
@@ -49,7 +63,6 @@ namespace GestionMaterialesConstruccion.Formularios
                     Nombre = txtNombre.Text.Trim(),
                     Apellido = txtApellido.Text.Trim(),
                     Dni = txtDni.Text.Trim(),
-                    Codigo = txtCodigo.Text.Trim(),
                     Telefono = txtTelefono.Text.Trim(),
                     Email = txtEmail.Text.Trim(),
                     Direccion = txtDireccion.Text.Trim()
@@ -77,7 +90,6 @@ namespace GestionMaterialesConstruccion.Formularios
                 clienteSeleccionado.Nombre = txtNombre.Text.Trim();
                 clienteSeleccionado.Apellido = txtApellido.Text.Trim();
                 clienteSeleccionado.Dni = txtDni.Text.Trim();
-                clienteSeleccionado.Codigo = txtCodigo.Text.Trim();
                 clienteSeleccionado.Telefono = txtTelefono.Text.Trim();
                 clienteSeleccionado.Email = txtEmail.Text.Trim();
                 clienteSeleccionado.Direccion = txtDireccion.Text.Trim();
@@ -127,7 +139,6 @@ namespace GestionMaterialesConstruccion.Formularios
             txtNombre.Clear();
             txtApellido.Clear();
             txtDni.Clear();
-            txtCodigo.Clear();
             txtTelefono.Clear();
             txtEmail.Clear();
             txtDireccion.Clear();

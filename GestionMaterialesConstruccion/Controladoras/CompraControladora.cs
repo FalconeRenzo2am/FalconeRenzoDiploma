@@ -38,12 +38,11 @@ namespace GestionMaterialesConstruccion.Controladoras
             ValidarDatos(compra);
 
             using var contexto = ConexionBD.Instancia.CrearContexto();
-            if (contexto.Compras.Any(c => c.Codigo == compra.Codigo))
-                throw new InvalidOperationException("Ya existe una compra con ese código.");
-
             if (!contexto.Proveedores.Any(p => p.Id == compra.ProveedorId))
                 throw new InvalidOperationException("Debe seleccionar un proveedor válido.");
 
+            // El código se genera automáticamente (COM-0001, COM-0002, ...).
+            compra.Codigo = GeneradorCodigo.Siguiente("COM", contexto.Compras.Select(c => c.Codigo).ToList());
             compra.PrecioTotal = 0;
             contexto.Compras.Add(compra);
             contexto.SaveChanges();
@@ -58,10 +57,7 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("La compra seleccionada ya no existe.");
 
-            if (contexto.Compras.Any(c => c.Codigo == compra.Codigo && c.Id != compra.Id))
-                throw new InvalidOperationException("Ya existe otra compra con ese código.");
-
-            existente.Codigo = compra.Codigo;
+            // El código es automático y no se modifica.
             existente.Fecha = compra.Fecha;
             existente.Detalle = compra.Detalle;
             existente.ProveedorId = compra.ProveedorId;
@@ -104,9 +100,8 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (material == null)
                 throw new InvalidOperationException("Debe seleccionar un material válido.");
 
-            if (contexto.DetallesCompra.Any(d => d.Codigo == detalle.Codigo))
-                throw new InvalidOperationException("Ya existe un detalle con ese código.");
-
+            // El código del detalle se genera automáticamente (DC-0001, DC-0002, ...).
+            detalle.Codigo = GeneradorCodigo.Siguiente("DC", contexto.DetallesCompra.Select(d => d.Codigo).ToList());
             detalle.CompraId = compraId;
             contexto.DetallesCompra.Add(detalle);
 
@@ -126,9 +121,6 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("El detalle seleccionado ya no existe.");
 
-            if (contexto.DetallesCompra.Any(d => d.Codigo == detalle.Codigo && d.Id != detalle.Id))
-                throw new InvalidOperationException("Ya existe otro detalle con ese código.");
-
             var materialAnterior = contexto.Materiales.Find(existente.MaterialId);
             if (materialAnterior != null)
                 materialAnterior.Cantidad -= existente.Cantidad;
@@ -139,7 +131,7 @@ namespace GestionMaterialesConstruccion.Controladoras
 
             materialNuevo.Cantidad += detalle.Cantidad;
 
-            existente.Codigo = detalle.Codigo;
+            // El código es automático y no se modifica.
             existente.MaterialId = detalle.MaterialId;
             existente.Cantidad = detalle.Cantidad;
             existente.PrecioParcial = detalle.PrecioParcial;
@@ -179,18 +171,12 @@ namespace GestionMaterialesConstruccion.Controladoras
 
         private static void ValidarDatos(Compra compra)
         {
-            if (string.IsNullOrWhiteSpace(compra.Codigo))
-                throw new ArgumentException("El código de la compra es obligatorio.");
-
             if (compra.ProveedorId <= 0)
                 throw new ArgumentException("Debe seleccionar un proveedor.");
         }
 
         private static void ValidarDetalle(DetalleCompra detalle)
         {
-            if (string.IsNullOrWhiteSpace(detalle.Codigo))
-                throw new ArgumentException("El código del detalle es obligatorio.");
-
             if (detalle.MaterialId <= 0)
                 throw new ArgumentException("Debe seleccionar un material.");
 

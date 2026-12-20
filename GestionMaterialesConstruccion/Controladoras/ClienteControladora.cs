@@ -20,8 +20,8 @@ namespace GestionMaterialesConstruccion.Controladoras
             ValidarDatos(cliente);
 
             using var contexto = ConexionBD.Instancia.CrearContexto();
-            if (contexto.Clientes.Any(c => c.Codigo == cliente.Codigo))
-                throw new InvalidOperationException("Ya existe un cliente con ese código.");
+            // El código se genera automáticamente (CLI-0001, CLI-0002, ...).
+            cliente.Codigo = GeneradorCodigo.Siguiente("CLI", contexto.Clientes.Select(c => c.Codigo).ToList());
 
             contexto.Clientes.Add(cliente);
             contexto.SaveChanges();
@@ -36,13 +36,10 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("El cliente seleccionado ya no existe.");
 
-            if (contexto.Clientes.Any(c => c.Codigo == cliente.Codigo && c.Id != cliente.Id))
-                throw new InvalidOperationException("Ya existe otro cliente con ese código.");
-
+            // El código es automático y no se modifica.
             existente.Nombre = cliente.Nombre;
             existente.Apellido = cliente.Apellido;
             existente.Dni = cliente.Dni;
-            existente.Codigo = cliente.Codigo;
             existente.Telefono = cliente.Telefono;
             existente.Email = cliente.Email;
             existente.Direccion = cliente.Direccion;
@@ -68,10 +65,9 @@ namespace GestionMaterialesConstruccion.Controladoras
         {
             if (string.IsNullOrWhiteSpace(cliente.Nombre) ||
                 string.IsNullOrWhiteSpace(cliente.Apellido) ||
-                string.IsNullOrWhiteSpace(cliente.Dni) ||
-                string.IsNullOrWhiteSpace(cliente.Codigo))
+                string.IsNullOrWhiteSpace(cliente.Dni))
             {
-                throw new ArgumentException("Nombre, apellido, DNI y código son obligatorios.");
+                throw new ArgumentException("Nombre, apellido y DNI son obligatorios.");
             }
         }
     }

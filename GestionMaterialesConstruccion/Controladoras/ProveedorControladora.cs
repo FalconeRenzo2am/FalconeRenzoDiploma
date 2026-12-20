@@ -20,8 +20,8 @@ namespace GestionMaterialesConstruccion.Controladoras
             ValidarDatos(proveedor);
 
             using var contexto = ConexionBD.Instancia.CrearContexto();
-            if (contexto.Proveedores.Any(p => p.Codigo == proveedor.Codigo))
-                throw new InvalidOperationException("Ya existe un proveedor con ese código.");
+            // El código se genera automáticamente (PRO-0001, PRO-0002, ...).
+            proveedor.Codigo = GeneradorCodigo.Siguiente("PRO", contexto.Proveedores.Select(p => p.Codigo).ToList());
 
             contexto.Proveedores.Add(proveedor);
             contexto.SaveChanges();
@@ -36,13 +36,10 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("El proveedor seleccionado ya no existe.");
 
-            if (contexto.Proveedores.Any(p => p.Codigo == proveedor.Codigo && p.Id != proveedor.Id))
-                throw new InvalidOperationException("Ya existe otro proveedor con ese código.");
-
+            // El código es automático y no se modifica.
             existente.Nombre = proveedor.Nombre;
             existente.Apellido = proveedor.Apellido;
             existente.Dni = proveedor.Dni;
-            existente.Codigo = proveedor.Codigo;
             existente.Telefono = proveedor.Telefono;
             existente.Tipo = proveedor.Tipo;
 
@@ -67,10 +64,9 @@ namespace GestionMaterialesConstruccion.Controladoras
         {
             if (string.IsNullOrWhiteSpace(proveedor.Nombre) ||
                 string.IsNullOrWhiteSpace(proveedor.Apellido) ||
-                string.IsNullOrWhiteSpace(proveedor.Dni) ||
-                string.IsNullOrWhiteSpace(proveedor.Codigo))
+                string.IsNullOrWhiteSpace(proveedor.Dni))
             {
-                throw new ArgumentException("Nombre, apellido, DNI y código son obligatorios.");
+                throw new ArgumentException("Nombre, apellido y DNI son obligatorios.");
             }
         }
     }

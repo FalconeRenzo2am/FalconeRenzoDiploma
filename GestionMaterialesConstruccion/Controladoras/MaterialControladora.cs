@@ -20,8 +20,8 @@ namespace GestionMaterialesConstruccion.Controladoras
             ValidarDatos(material);
 
             using var contexto = ConexionBD.Instancia.CrearContexto();
-            if (contexto.Materiales.Any(m => m.Codigo == material.Codigo))
-                throw new InvalidOperationException("Ya existe un material con ese código.");
+            // El código se genera automáticamente (MAT-0001, MAT-0002, ...).
+            material.Codigo = GeneradorCodigo.Siguiente("MAT", contexto.Materiales.Select(m => m.Codigo).ToList());
 
             // El stock (Cantidad) no se carga a mano: arranca en 0 y solo crece al confirmar compras.
             material.Cantidad = 0;
@@ -38,13 +38,9 @@ namespace GestionMaterialesConstruccion.Controladoras
             if (existente == null)
                 throw new InvalidOperationException("El material seleccionado ya no existe.");
 
-            if (contexto.Materiales.Any(m => m.Codigo == material.Codigo && m.Id != material.Id))
-                throw new InvalidOperationException("Ya existe otro material con ese código.");
-
             // El stock (Cantidad) NO se modifica acá: solo cambia al confirmar compras.
-            // El StockMinimo y el PrecioUnitario sí se pueden editar.
+            // El código es automático y no se modifica; StockMinimo y PrecioUnitario sí se editan.
             existente.Nombre = material.Nombre;
-            existente.Codigo = material.Codigo;
             existente.Tipo = material.Tipo;
             existente.StockMinimo = material.StockMinimo;
             existente.PrecioUnitario = material.PrecioUnitario;
@@ -69,10 +65,9 @@ namespace GestionMaterialesConstruccion.Controladoras
         private static void ValidarDatos(Material material)
         {
             if (string.IsNullOrWhiteSpace(material.Nombre) ||
-                string.IsNullOrWhiteSpace(material.Codigo) ||
                 string.IsNullOrWhiteSpace(material.Tipo))
             {
-                throw new ArgumentException("Nombre, código y tipo son obligatorios.");
+                throw new ArgumentException("Nombre y tipo son obligatorios.");
             }
 
             if (material.Cantidad < 0)

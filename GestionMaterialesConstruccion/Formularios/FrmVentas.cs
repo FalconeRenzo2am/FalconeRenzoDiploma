@@ -4,7 +4,7 @@ using GestionMaterialesConstruccion.Modelos;
 namespace GestionMaterialesConstruccion.Formularios
 {
     /// <summary>
-    /// R07 - Gestionar Ventas (requerimiento "CORE" de la 2da iteración).
+    /// R07 - Gestionar Ventas (requerimiento "CORE"). El código es automático (VEN-0001, ...).
     /// </summary>
     public partial class FrmVentas : Form
     {
@@ -31,9 +31,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             ventas = controladora.ObtenerTodas();
-            lstVentas.DataSource = null;
-            lstVentas.DataSource = ventas;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtradas = string.IsNullOrEmpty(texto)
+                ? ventas
+                : ventas.Where(v => v.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstVentas.DataSource = null;
+            lstVentas.DataSource = filtradas;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstVentas_SelectedIndexChanged(object sender, EventArgs e)
@@ -41,7 +56,6 @@ namespace GestionMaterialesConstruccion.Formularios
             ventaSeleccionada = lstVentas.SelectedItem as Venta;
             if (ventaSeleccionada == null) return;
 
-            txtCodigo.Text = ventaSeleccionada.Codigo;
             dtpFecha.Value = ventaSeleccionada.Fecha;
             txtDetalle.Text = ventaSeleccionada.Detalle;
             cmbCliente.SelectedValue = ventaSeleccionada.ClienteId;
@@ -54,7 +68,6 @@ namespace GestionMaterialesConstruccion.Formularios
             {
                 var venta = new Venta
                 {
-                    Codigo = txtCodigo.Text.Trim(),
                     Fecha = dtpFecha.Value,
                     Detalle = txtDetalle.Text.Trim(),
                     ClienteId = (cmbCliente.SelectedItem as Cliente)?.Id ?? 0
@@ -79,7 +92,6 @@ namespace GestionMaterialesConstruccion.Formularios
 
             try
             {
-                ventaSeleccionada.Codigo = txtCodigo.Text.Trim();
                 ventaSeleccionada.Fecha = dtpFecha.Value;
                 ventaSeleccionada.Detalle = txtDetalle.Text.Trim();
                 ventaSeleccionada.ClienteId = (cmbCliente.SelectedItem as Cliente)?.Id ?? 0;
@@ -139,7 +151,6 @@ namespace GestionMaterialesConstruccion.Formularios
         {
             ventaSeleccionada = null;
             lstVentas.ClearSelected();
-            txtCodigo.Clear();
             dtpFecha.Value = DateTime.Now;
             txtDetalle.Clear();
             if (cmbCliente.Items.Count > 0)

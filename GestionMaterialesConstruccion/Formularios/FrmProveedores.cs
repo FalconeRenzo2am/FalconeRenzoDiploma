@@ -4,7 +4,7 @@ using GestionMaterialesConstruccion.Modelos;
 namespace GestionMaterialesConstruccion.Formularios
 {
     /// <summary>
-    /// R01 - Gestionar Proveedores.
+    /// R01 - Gestionar Proveedores. El código es automático (PRO-0001, ...).
     /// </summary>
     public partial class FrmProveedores : Form
     {
@@ -22,9 +22,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             proveedores = controladora.ObtenerTodos();
-            lstProveedores.DataSource = null;
-            lstProveedores.DataSource = proveedores;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtrados = string.IsNullOrEmpty(texto)
+                ? proveedores
+                : proveedores.Where(p => p.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstProveedores.DataSource = null;
+            lstProveedores.DataSource = filtrados;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstProveedores_SelectedIndexChanged(object sender, EventArgs e)
@@ -35,7 +50,6 @@ namespace GestionMaterialesConstruccion.Formularios
             txtNombre.Text = proveedorSeleccionado.Nombre;
             txtApellido.Text = proveedorSeleccionado.Apellido;
             txtDni.Text = proveedorSeleccionado.Dni;
-            txtCodigo.Text = proveedorSeleccionado.Codigo;
             txtTelefono.Text = proveedorSeleccionado.Telefono;
             cmbTipo.SelectedItem = proveedorSeleccionado.Tipo;
         }
@@ -49,7 +63,6 @@ namespace GestionMaterialesConstruccion.Formularios
                     Nombre = txtNombre.Text.Trim(),
                     Apellido = txtApellido.Text.Trim(),
                     Dni = txtDni.Text.Trim(),
-                    Codigo = txtCodigo.Text.Trim(),
                     Telefono = txtTelefono.Text.Trim(),
                     Tipo = (TipoProveedor)(cmbTipo.SelectedItem ?? TipoProveedor.Natural)
                 };
@@ -76,7 +89,6 @@ namespace GestionMaterialesConstruccion.Formularios
                 proveedorSeleccionado.Nombre = txtNombre.Text.Trim();
                 proveedorSeleccionado.Apellido = txtApellido.Text.Trim();
                 proveedorSeleccionado.Dni = txtDni.Text.Trim();
-                proveedorSeleccionado.Codigo = txtCodigo.Text.Trim();
                 proveedorSeleccionado.Telefono = txtTelefono.Text.Trim();
                 proveedorSeleccionado.Tipo = (TipoProveedor)(cmbTipo.SelectedItem ?? TipoProveedor.Natural);
 
@@ -125,7 +137,6 @@ namespace GestionMaterialesConstruccion.Formularios
             txtNombre.Clear();
             txtApellido.Clear();
             txtDni.Clear();
-            txtCodigo.Clear();
             txtTelefono.Clear();
             cmbTipo.SelectedIndex = -1;
             lblMensaje.Text = string.Empty;

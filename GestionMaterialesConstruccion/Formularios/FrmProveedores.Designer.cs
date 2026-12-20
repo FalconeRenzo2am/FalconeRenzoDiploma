@@ -19,12 +19,11 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.TextBox txtApellido;
         private System.Windows.Forms.Label lblDni;
         private System.Windows.Forms.TextBox txtDni;
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label lblTelefono;
         private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Label lblTipo;
         private System.Windows.Forms.ComboBox cmbTipo;
+        private System.Windows.Forms.TextBox txtBuscar;
         private System.Windows.Forms.ListBox lstProveedores;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnModificar;
@@ -41,12 +40,11 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtApellido = new System.Windows.Forms.TextBox();
             this.lblDni = new System.Windows.Forms.Label();
             this.txtDni = new System.Windows.Forms.TextBox();
-            this.lblCodigo = new System.Windows.Forms.Label();
-            this.txtCodigo = new System.Windows.Forms.TextBox();
             this.lblTelefono = new System.Windows.Forms.Label();
             this.txtTelefono = new System.Windows.Forms.TextBox();
             this.lblTipo = new System.Windows.Forms.Label();
             this.cmbTipo = new System.Windows.Forms.ComboBox();
+            this.txtBuscar = new System.Windows.Forms.TextBox();
             this.lstProveedores = new System.Windows.Forms.ListBox();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -89,44 +87,40 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtDni.Location = new System.Drawing.Point(120, 87);
             this.txtDni.Size = new System.Drawing.Size(200, 23);
             //
-            // lblCodigo
-            //
-            this.lblCodigo.Location = new System.Drawing.Point(20, 125);
-            this.lblCodigo.Size = new System.Drawing.Size(90, 23);
-            this.lblCodigo.Text = "Codigo";
-            //
-            // txtCodigo
-            //
-            this.txtCodigo.Location = new System.Drawing.Point(120, 122);
-            this.txtCodigo.Size = new System.Drawing.Size(200, 23);
-            //
             // lblTelefono
             //
-            this.lblTelefono.Location = new System.Drawing.Point(20, 160);
+            this.lblTelefono.Location = new System.Drawing.Point(20, 125);
             this.lblTelefono.Size = new System.Drawing.Size(90, 23);
             this.lblTelefono.Text = "Teléfono";
             //
             // txtTelefono
             //
-            this.txtTelefono.Location = new System.Drawing.Point(120, 157);
+            this.txtTelefono.Location = new System.Drawing.Point(120, 122);
             this.txtTelefono.Size = new System.Drawing.Size(200, 23);
             //
             // lblTipo
             //
-            this.lblTipo.Location = new System.Drawing.Point(20, 195);
+            this.lblTipo.Location = new System.Drawing.Point(20, 160);
             this.lblTipo.Size = new System.Drawing.Size(90, 23);
             this.lblTipo.Text = "Tipo";
             //
             // cmbTipo
             //
             this.cmbTipo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbTipo.Location = new System.Drawing.Point(120, 192);
+            this.cmbTipo.Location = new System.Drawing.Point(120, 157);
             this.cmbTipo.Size = new System.Drawing.Size(200, 23);
+            //
+            // txtBuscar
+            //
+            this.txtBuscar.Location = new System.Drawing.Point(360, 17);
+            this.txtBuscar.Size = new System.Drawing.Size(320, 23);
+            this.txtBuscar.PlaceholderText = "Buscar...";
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
             //
             // lstProveedores
             //
-            this.lstProveedores.Location = new System.Drawing.Point(360, 17);
-            this.lstProveedores.Size = new System.Drawing.Size(320, 200);
+            this.lstProveedores.Location = new System.Drawing.Point(360, 48);
+            this.lstProveedores.Size = new System.Drawing.Size(320, 169);
             this.lstProveedores.SelectedIndexChanged += new System.EventHandler(this.lstProveedores_SelectedIndexChanged);
             //
             // btnAceptar
@@ -184,12 +178,11 @@ namespace GestionMaterialesConstruccion.Formularios
             this.Controls.Add(this.txtApellido);
             this.Controls.Add(this.lblDni);
             this.Controls.Add(this.txtDni);
-            this.Controls.Add(this.lblCodigo);
-            this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.lblTelefono);
             this.Controls.Add(this.txtTelefono);
             this.Controls.Add(this.lblTipo);
             this.Controls.Add(this.cmbTipo);
+            this.Controls.Add(this.txtBuscar);
             this.Controls.Add(this.lstProveedores);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnModificar);

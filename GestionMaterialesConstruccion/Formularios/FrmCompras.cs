@@ -4,7 +4,7 @@ using GestionMaterialesConstruccion.Modelos;
 namespace GestionMaterialesConstruccion.Formularios
 {
     /// <summary>
-    /// R03 - Gestionar Compra (requerimiento "CORE").
+    /// R03 - Gestionar Compra (requerimiento "CORE"). El código es automático (COM-0001, ...).
     /// </summary>
     public partial class FrmCompras : Form
     {
@@ -31,9 +31,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             compras = controladora.ObtenerTodas();
-            lstCompras.DataSource = null;
-            lstCompras.DataSource = compras;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtradas = string.IsNullOrEmpty(texto)
+                ? compras
+                : compras.Where(c => c.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstCompras.DataSource = null;
+            lstCompras.DataSource = filtradas;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstCompras_SelectedIndexChanged(object sender, EventArgs e)
@@ -41,7 +56,6 @@ namespace GestionMaterialesConstruccion.Formularios
             compraSeleccionada = lstCompras.SelectedItem as Compra;
             if (compraSeleccionada == null) return;
 
-            txtCodigo.Text = compraSeleccionada.Codigo;
             dtpFecha.Value = compraSeleccionada.Fecha;
             txtDetalle.Text = compraSeleccionada.Detalle;
             cmbProveedor.SelectedValue = compraSeleccionada.ProveedorId;
@@ -54,7 +68,6 @@ namespace GestionMaterialesConstruccion.Formularios
             {
                 var compra = new Compra
                 {
-                    Codigo = txtCodigo.Text.Trim(),
                     Fecha = dtpFecha.Value,
                     Detalle = txtDetalle.Text.Trim(),
                     ProveedorId = (cmbProveedor.SelectedItem as Proveedor)?.Id ?? 0
@@ -79,7 +92,6 @@ namespace GestionMaterialesConstruccion.Formularios
 
             try
             {
-                compraSeleccionada.Codigo = txtCodigo.Text.Trim();
                 compraSeleccionada.Fecha = dtpFecha.Value;
                 compraSeleccionada.Detalle = txtDetalle.Text.Trim();
                 compraSeleccionada.ProveedorId = (cmbProveedor.SelectedItem as Proveedor)?.Id ?? 0;
@@ -139,7 +151,6 @@ namespace GestionMaterialesConstruccion.Formularios
         {
             compraSeleccionada = null;
             lstCompras.ClearSelected();
-            txtCodigo.Clear();
             dtpFecha.Value = DateTime.Now;
             txtDetalle.Clear();
             if (cmbProveedor.Items.Count > 0)

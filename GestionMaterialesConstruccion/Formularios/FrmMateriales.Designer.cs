@@ -15,8 +15,6 @@ namespace GestionMaterialesConstruccion.Formularios
 
         private System.Windows.Forms.Label lblNombre;
         private System.Windows.Forms.TextBox txtNombre;
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label lblCantidad;
         private System.Windows.Forms.NumericUpDown numCantidad;
         private System.Windows.Forms.Label lblTipo;
@@ -27,6 +25,7 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.NumericUpDown numPrecioUnitario;
         private System.Windows.Forms.Label lblValorTotalTitulo;
         private System.Windows.Forms.Label lblValorTotal;
+        private System.Windows.Forms.TextBox txtBuscar;
         private System.Windows.Forms.ListBox lstMateriales;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnModificar;
@@ -39,8 +38,6 @@ namespace GestionMaterialesConstruccion.Formularios
         {
             this.lblNombre = new System.Windows.Forms.Label();
             this.txtNombre = new System.Windows.Forms.TextBox();
-            this.lblCodigo = new System.Windows.Forms.Label();
-            this.txtCodigo = new System.Windows.Forms.TextBox();
             this.lblCantidad = new System.Windows.Forms.Label();
             this.numCantidad = new System.Windows.Forms.NumericUpDown();
             this.lblTipo = new System.Windows.Forms.Label();
@@ -51,6 +48,7 @@ namespace GestionMaterialesConstruccion.Formularios
             this.numPrecioUnitario = new System.Windows.Forms.NumericUpDown();
             this.lblValorTotalTitulo = new System.Windows.Forms.Label();
             this.lblValorTotal = new System.Windows.Forms.Label();
+            this.txtBuscar = new System.Windows.Forms.TextBox();
             this.lstMateriales = new System.Windows.Forms.ListBox();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -66,7 +64,7 @@ namespace GestionMaterialesConstruccion.Formularios
             // lblNombre
             //
             this.lblNombre.Location = new System.Drawing.Point(20, 20);
-            this.lblNombre.Size = new System.Drawing.Size(90, 23);
+            this.lblNombre.Size = new System.Drawing.Size(100, 23);
             this.lblNombre.Text = "Nombre";
             //
             // txtNombre
@@ -74,63 +72,52 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtNombre.Location = new System.Drawing.Point(120, 17);
             this.txtNombre.Size = new System.Drawing.Size(200, 23);
             //
-            // lblCodigo
-            //
-            this.lblCodigo.Location = new System.Drawing.Point(20, 55);
-            this.lblCodigo.Size = new System.Drawing.Size(90, 23);
-            this.lblCodigo.Text = "Codigo";
-            //
-            // txtCodigo
-            //
-            this.txtCodigo.Location = new System.Drawing.Point(120, 52);
-            this.txtCodigo.Size = new System.Drawing.Size(200, 23);
-            //
             // lblCantidad
             //
-            this.lblCantidad.Location = new System.Drawing.Point(20, 90);
+            this.lblCantidad.Location = new System.Drawing.Point(20, 55);
             this.lblCantidad.Size = new System.Drawing.Size(100, 23);
             this.lblCantidad.Text = "Stock actual";
             //
             // numCantidad
             //
-            this.numCantidad.Location = new System.Drawing.Point(120, 87);
+            this.numCantidad.Location = new System.Drawing.Point(120, 52);
             this.numCantidad.Size = new System.Drawing.Size(200, 23);
             this.numCantidad.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             this.numCantidad.Enabled = false;
             //
             // lblTipo
             //
-            this.lblTipo.Location = new System.Drawing.Point(20, 125);
-            this.lblTipo.Size = new System.Drawing.Size(90, 23);
+            this.lblTipo.Location = new System.Drawing.Point(20, 90);
+            this.lblTipo.Size = new System.Drawing.Size(100, 23);
             this.lblTipo.Text = "Tipo";
             //
             // txtTipo
             //
-            this.txtTipo.Location = new System.Drawing.Point(120, 122);
+            this.txtTipo.Location = new System.Drawing.Point(120, 87);
             this.txtTipo.Size = new System.Drawing.Size(200, 23);
             //
             // lblStockMinimo
             //
-            this.lblStockMinimo.Location = new System.Drawing.Point(20, 160);
+            this.lblStockMinimo.Location = new System.Drawing.Point(20, 125);
             this.lblStockMinimo.Size = new System.Drawing.Size(100, 23);
             this.lblStockMinimo.Text = "Stock mínimo";
             //
             // numStockMinimo
             //
-            this.numStockMinimo.Location = new System.Drawing.Point(120, 157);
+            this.numStockMinimo.Location = new System.Drawing.Point(120, 122);
             this.numStockMinimo.Size = new System.Drawing.Size(200, 23);
             this.numStockMinimo.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             this.numStockMinimo.Value = new decimal(new int[] { 5, 0, 0, 0 });
             //
             // lblPrecioUnitario
             //
-            this.lblPrecioUnitario.Location = new System.Drawing.Point(20, 195);
+            this.lblPrecioUnitario.Location = new System.Drawing.Point(20, 160);
             this.lblPrecioUnitario.Size = new System.Drawing.Size(100, 23);
             this.lblPrecioUnitario.Text = "Precio unitario";
             //
             // numPrecioUnitario
             //
-            this.numPrecioUnitario.Location = new System.Drawing.Point(120, 192);
+            this.numPrecioUnitario.Location = new System.Drawing.Point(120, 157);
             this.numPrecioUnitario.Size = new System.Drawing.Size(200, 23);
             this.numPrecioUnitario.DecimalPlaces = 2;
             this.numPrecioUnitario.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
@@ -138,21 +125,28 @@ namespace GestionMaterialesConstruccion.Formularios
             //
             // lblValorTotalTitulo
             //
-            this.lblValorTotalTitulo.Location = new System.Drawing.Point(20, 230);
+            this.lblValorTotalTitulo.Location = new System.Drawing.Point(20, 195);
             this.lblValorTotalTitulo.Size = new System.Drawing.Size(100, 23);
             this.lblValorTotalTitulo.Text = "Valor total";
             //
             // lblValorTotal
             //
             this.lblValorTotal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblValorTotal.Location = new System.Drawing.Point(120, 230);
+            this.lblValorTotal.Location = new System.Drawing.Point(120, 195);
             this.lblValorTotal.Size = new System.Drawing.Size(200, 23);
             this.lblValorTotal.Text = "$0";
             //
+            // txtBuscar
+            //
+            this.txtBuscar.Location = new System.Drawing.Point(360, 17);
+            this.txtBuscar.Size = new System.Drawing.Size(320, 23);
+            this.txtBuscar.PlaceholderText = "Buscar...";
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
+            //
             // lstMateriales
             //
-            this.lstMateriales.Location = new System.Drawing.Point(360, 17);
-            this.lstMateriales.Size = new System.Drawing.Size(320, 200);
+            this.lstMateriales.Location = new System.Drawing.Point(360, 48);
+            this.lstMateriales.Size = new System.Drawing.Size(320, 169);
             this.lstMateriales.SelectedIndexChanged += new System.EventHandler(this.lstMateriales_SelectedIndexChanged);
             //
             // btnAceptar
@@ -206,8 +200,6 @@ namespace GestionMaterialesConstruccion.Formularios
             this.ClientSize = new System.Drawing.Size(700, 440);
             this.Controls.Add(this.lblNombre);
             this.Controls.Add(this.txtNombre);
-            this.Controls.Add(this.lblCodigo);
-            this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.lblCantidad);
             this.Controls.Add(this.numCantidad);
             this.Controls.Add(this.lblTipo);
@@ -218,6 +210,7 @@ namespace GestionMaterialesConstruccion.Formularios
             this.Controls.Add(this.numPrecioUnitario);
             this.Controls.Add(this.lblValorTotalTitulo);
             this.Controls.Add(this.lblValorTotal);
+            this.Controls.Add(this.txtBuscar);
             this.Controls.Add(this.lstMateriales);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnModificar);

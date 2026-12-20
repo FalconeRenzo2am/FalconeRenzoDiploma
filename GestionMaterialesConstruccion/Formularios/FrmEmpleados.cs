@@ -23,9 +23,24 @@ namespace GestionMaterialesConstruccion.Formularios
         private void CargarLista()
         {
             empleados = controladora.ObtenerTodos();
-            lstEmpleados.DataSource = null;
-            lstEmpleados.DataSource = empleados;
+            AplicarFiltro();
             LimpiarFormulario();
+        }
+
+        private void AplicarFiltro()
+        {
+            string texto = txtBuscar.Text.Trim();
+            var filtrados = string.IsNullOrEmpty(texto)
+                ? empleados
+                : empleados.Where(e => e.ToString().Contains(texto, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            lstEmpleados.DataSource = null;
+            lstEmpleados.DataSource = filtrados;
+        }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            AplicarFiltro();
         }
 
         private void lstEmpleados_SelectedIndexChanged(object sender, EventArgs e)

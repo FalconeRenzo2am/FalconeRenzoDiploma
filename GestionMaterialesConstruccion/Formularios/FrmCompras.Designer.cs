@@ -13,8 +13,6 @@ namespace GestionMaterialesConstruccion.Formularios
             base.Dispose(disposing);
         }
 
-        private System.Windows.Forms.Label lblCodigo;
-        private System.Windows.Forms.TextBox txtCodigo;
         private System.Windows.Forms.Label lblFecha;
         private System.Windows.Forms.DateTimePicker dtpFecha;
         private System.Windows.Forms.Label lblDetalle;
@@ -23,6 +21,7 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.ComboBox cmbProveedor;
         private System.Windows.Forms.Label lblPrecioTotal;
         private System.Windows.Forms.TextBox txtPrecioTotal;
+        private System.Windows.Forms.TextBox txtBuscar;
         private System.Windows.Forms.ListBox lstCompras;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnModificar;
@@ -34,186 +33,143 @@ namespace GestionMaterialesConstruccion.Formularios
 
         private void InitializeComponent()
         {
-            lblCodigo = new Label();
-            txtCodigo = new TextBox();
-            lblFecha = new Label();
-            dtpFecha = new DateTimePicker();
-            lblDetalle = new Label();
-            txtDetalle = new TextBox();
-            lblProveedor = new Label();
-            cmbProveedor = new ComboBox();
-            lblPrecioTotal = new Label();
-            txtPrecioTotal = new TextBox();
-            lstCompras = new ListBox();
-            btnAceptar = new Button();
-            btnModificar = new Button();
-            btnEliminar = new Button();
-            btnCancelar = new Button();
-            btnDetalle = new Button();
-            btnVolver = new Button();
-            lblMensaje = new Label();
+            lblFecha = new System.Windows.Forms.Label();
+            dtpFecha = new System.Windows.Forms.DateTimePicker();
+            lblDetalle = new System.Windows.Forms.Label();
+            txtDetalle = new System.Windows.Forms.TextBox();
+            lblProveedor = new System.Windows.Forms.Label();
+            cmbProveedor = new System.Windows.Forms.ComboBox();
+            lblPrecioTotal = new System.Windows.Forms.Label();
+            txtPrecioTotal = new System.Windows.Forms.TextBox();
+            txtBuscar = new System.Windows.Forms.TextBox();
+            lstCompras = new System.Windows.Forms.ListBox();
+            btnAceptar = new System.Windows.Forms.Button();
+            btnModificar = new System.Windows.Forms.Button();
+            btnEliminar = new System.Windows.Forms.Button();
+            btnCancelar = new System.Windows.Forms.Button();
+            btnDetalle = new System.Windows.Forms.Button();
+            btnVolver = new System.Windows.Forms.Button();
+            lblMensaje = new System.Windows.Forms.Label();
             SuspendLayout();
-            // 
-            // lblCodigo
-            // 
-            lblCodigo.Location = new Point(20, 20);
-            lblCodigo.Name = "lblCodigo";
-            lblCodigo.Size = new Size(90, 23);
-            lblCodigo.TabIndex = 0;
-            lblCodigo.Text = "Codigo";
-            // 
-            // txtCodigo
-            // 
-            txtCodigo.Location = new Point(120, 17);
-            txtCodigo.Name = "txtCodigo";
-            txtCodigo.Size = new Size(200, 23);
-            txtCodigo.TabIndex = 1;
-            // 
+            //
             // lblFecha
-            // 
-            lblFecha.Location = new Point(20, 55);
-            lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(90, 23);
-            lblFecha.TabIndex = 2;
+            //
+            lblFecha.Location = new System.Drawing.Point(20, 20);
+            lblFecha.Size = new System.Drawing.Size(90, 23);
             lblFecha.Text = "Fecha";
-            // 
+            //
             // dtpFecha
-            // 
-            dtpFecha.Format = DateTimePickerFormat.Short;
-            dtpFecha.Location = new Point(120, 52);
-            dtpFecha.Name = "dtpFecha";
-            dtpFecha.Size = new Size(200, 23);
-            dtpFecha.TabIndex = 3;
-            // 
+            //
+            dtpFecha.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            dtpFecha.Location = new System.Drawing.Point(120, 17);
+            dtpFecha.Size = new System.Drawing.Size(200, 23);
+            //
             // lblDetalle
-            // 
-            lblDetalle.Location = new Point(20, 90);
-            lblDetalle.Name = "lblDetalle";
-            lblDetalle.Size = new Size(90, 23);
-            lblDetalle.TabIndex = 4;
+            //
+            lblDetalle.Location = new System.Drawing.Point(20, 55);
+            lblDetalle.Size = new System.Drawing.Size(90, 23);
             lblDetalle.Text = "Detalle";
-            // 
+            //
             // txtDetalle
-            // 
-            txtDetalle.Location = new Point(120, 87);
-            txtDetalle.Name = "txtDetalle";
-            txtDetalle.Size = new Size(200, 23);
-            txtDetalle.TabIndex = 5;
-            // 
+            //
+            txtDetalle.Location = new System.Drawing.Point(120, 52);
+            txtDetalle.Size = new System.Drawing.Size(200, 23);
+            //
             // lblProveedor
-            // 
-            lblProveedor.Location = new Point(20, 125);
-            lblProveedor.Name = "lblProveedor";
-            lblProveedor.Size = new Size(90, 23);
-            lblProveedor.TabIndex = 6;
+            //
+            lblProveedor.Location = new System.Drawing.Point(20, 90);
+            lblProveedor.Size = new System.Drawing.Size(90, 23);
             lblProveedor.Text = "Proveedor";
-            // 
+            //
             // cmbProveedor
-            // 
-            cmbProveedor.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbProveedor.Location = new Point(120, 122);
-            cmbProveedor.Name = "cmbProveedor";
-            cmbProveedor.Size = new Size(200, 23);
-            cmbProveedor.TabIndex = 7;
-            // 
+            //
+            cmbProveedor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            cmbProveedor.Location = new System.Drawing.Point(120, 87);
+            cmbProveedor.Size = new System.Drawing.Size(200, 23);
+            //
             // lblPrecioTotal
-            // 
-            lblPrecioTotal.Location = new Point(20, 160);
-            lblPrecioTotal.Name = "lblPrecioTotal";
-            lblPrecioTotal.Size = new Size(90, 23);
-            lblPrecioTotal.TabIndex = 8;
+            //
+            lblPrecioTotal.Location = new System.Drawing.Point(20, 125);
+            lblPrecioTotal.Size = new System.Drawing.Size(90, 23);
             lblPrecioTotal.Text = "Precio Total";
-            // 
+            //
             // txtPrecioTotal
-            // 
+            //
             txtPrecioTotal.Enabled = false;
-            txtPrecioTotal.Location = new Point(120, 157);
-            txtPrecioTotal.Name = "txtPrecioTotal";
-            txtPrecioTotal.Size = new Size(200, 23);
-            txtPrecioTotal.TabIndex = 9;
-            // 
+            txtPrecioTotal.Location = new System.Drawing.Point(120, 122);
+            txtPrecioTotal.Size = new System.Drawing.Size(200, 23);
+            //
+            // txtBuscar
+            //
+            txtBuscar.Location = new System.Drawing.Point(360, 17);
+            txtBuscar.Size = new System.Drawing.Size(320, 23);
+            txtBuscar.PlaceholderText = "Buscar...";
+            txtBuscar.TextChanged += txtBuscar_TextChanged;
+            //
             // lstCompras
-            // 
+            //
             lstCompras.ItemHeight = 15;
-            lstCompras.Location = new Point(360, 17);
-            lstCompras.Name = "lstCompras";
-            lstCompras.Size = new Size(320, 199);
-            lstCompras.TabIndex = 10;
+            lstCompras.Location = new System.Drawing.Point(360, 48);
+            lstCompras.Size = new System.Drawing.Size(320, 168);
             lstCompras.SelectedIndexChanged += lstCompras_SelectedIndexChanged;
-            // 
+            //
             // btnAceptar
-            // 
-            btnAceptar.Location = new Point(20, 240);
-            btnAceptar.Name = "btnAceptar";
-            btnAceptar.Size = new Size(90, 30);
-            btnAceptar.TabIndex = 11;
+            //
+            btnAceptar.Location = new System.Drawing.Point(20, 240);
+            btnAceptar.Size = new System.Drawing.Size(90, 30);
             btnAceptar.Text = "Aceptar";
             btnAceptar.UseVisualStyleBackColor = true;
             btnAceptar.Click += btnAceptar_Click;
-            // 
+            //
             // btnModificar
-            // 
-            btnModificar.Location = new Point(120, 240);
-            btnModificar.Name = "btnModificar";
-            btnModificar.Size = new Size(90, 30);
-            btnModificar.TabIndex = 12;
+            //
+            btnModificar.Location = new System.Drawing.Point(120, 240);
+            btnModificar.Size = new System.Drawing.Size(90, 30);
             btnModificar.Text = "Modificar";
             btnModificar.UseVisualStyleBackColor = true;
             btnModificar.Click += btnModificar_Click;
-            // 
+            //
             // btnEliminar
-            // 
-            btnEliminar.Location = new Point(220, 240);
-            btnEliminar.Name = "btnEliminar";
-            btnEliminar.Size = new Size(90, 30);
-            btnEliminar.TabIndex = 13;
+            //
+            btnEliminar.Location = new System.Drawing.Point(220, 240);
+            btnEliminar.Size = new System.Drawing.Size(90, 30);
             btnEliminar.Text = "Eliminar";
             btnEliminar.UseVisualStyleBackColor = true;
             btnEliminar.Click += btnEliminar_Click;
-            // 
+            //
             // btnCancelar
-            // 
-            btnCancelar.Location = new Point(320, 240);
-            btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(90, 30);
-            btnCancelar.TabIndex = 14;
+            //
+            btnCancelar.Location = new System.Drawing.Point(320, 240);
+            btnCancelar.Size = new System.Drawing.Size(90, 30);
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
             btnCancelar.Click += btnCancelar_Click;
-            // 
+            //
             // btnDetalle
-            // 
-            btnDetalle.Location = new Point(416, 240);
-            btnDetalle.Name = "btnDetalle";
-            btnDetalle.Size = new Size(160, 30);
-            btnDetalle.TabIndex = 15;
+            //
+            btnDetalle.Location = new System.Drawing.Point(416, 240);
+            btnDetalle.Size = new System.Drawing.Size(160, 30);
             btnDetalle.Text = "Detalle de Compra...";
             btnDetalle.UseVisualStyleBackColor = true;
             btnDetalle.Click += btnDetalle_Click;
             //
             // btnVolver
             //
-            btnVolver.Location = new Point(20, 280);
-            btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(100, 30);
-            btnVolver.TabIndex = 16;
+            btnVolver.Location = new System.Drawing.Point(20, 280);
+            btnVolver.Size = new System.Drawing.Size(100, 30);
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             //
             // lblMensaje
             //
-            lblMensaje.ForeColor = Color.Red;
-            lblMensaje.Location = new Point(20, 320);
-            lblMensaje.Name = "lblMensaje";
-            lblMensaje.Size = new Size(660, 40);
-            lblMensaje.TabIndex = 17;
+            lblMensaje.ForeColor = System.Drawing.Color.Red;
+            lblMensaje.Location = new System.Drawing.Point(20, 320);
+            lblMensaje.Size = new System.Drawing.Size(660, 40);
             //
             // FrmCompras
             //
-            ClientSize = new Size(700, 400);
-            Controls.Add(lblCodigo);
-            Controls.Add(txtCodigo);
+            ClientSize = new System.Drawing.Size(700, 400);
             Controls.Add(lblFecha);
             Controls.Add(dtpFecha);
             Controls.Add(lblDetalle);
@@ -222,6 +178,7 @@ namespace GestionMaterialesConstruccion.Formularios
             Controls.Add(cmbProveedor);
             Controls.Add(lblPrecioTotal);
             Controls.Add(txtPrecioTotal);
+            Controls.Add(txtBuscar);
             Controls.Add(lstCompras);
             Controls.Add(btnAceptar);
             Controls.Add(btnModificar);
@@ -230,10 +187,10 @@ namespace GestionMaterialesConstruccion.Formularios
             Controls.Add(btnDetalle);
             Controls.Add(btnVolver);
             Controls.Add(lblMensaje);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             Name = "FrmCompras";
-            StartPosition = FormStartPosition.CenterScreen;
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "Gestionar Compras";
             ResumeLayout(false);
             PerformLayout();

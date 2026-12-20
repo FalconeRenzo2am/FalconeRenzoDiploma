@@ -27,6 +27,7 @@ namespace GestionMaterialesConstruccion.Formularios
         private System.Windows.Forms.TextBox txtContrasenia;
         private System.Windows.Forms.Label lblRol;
         private System.Windows.Forms.Label lblRolValor;
+        private System.Windows.Forms.TextBox txtBuscar;
         private System.Windows.Forms.ListBox lstEmpleados;
         private System.Windows.Forms.Button btnAceptar;
         private System.Windows.Forms.Button btnModificar;
@@ -52,6 +53,7 @@ namespace GestionMaterialesConstruccion.Formularios
             this.txtContrasenia = new System.Windows.Forms.TextBox();
             this.lblRol = new System.Windows.Forms.Label();
             this.lblRolValor = new System.Windows.Forms.Label();
+            this.txtBuscar = new System.Windows.Forms.TextBox();
             this.lstEmpleados = new System.Windows.Forms.ListBox();
             this.btnAceptar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -141,10 +143,17 @@ namespace GestionMaterialesConstruccion.Formularios
             this.lblRolValor.Size = new System.Drawing.Size(220, 23);
             this.lblRolValor.Text = "Rol no asignado";
             //
+            // txtBuscar
+            //
+            this.txtBuscar.Location = new System.Drawing.Point(360, 17);
+            this.txtBuscar.Size = new System.Drawing.Size(320, 23);
+            this.txtBuscar.PlaceholderText = "Buscar...";
+            this.txtBuscar.TextChanged += new System.EventHandler(this.txtBuscar_TextChanged);
+            //
             // lstEmpleados
             //
-            this.lstEmpleados.Location = new System.Drawing.Point(360, 17);
-            this.lstEmpleados.Size = new System.Drawing.Size(320, 235);
+            this.lstEmpleados.Location = new System.Drawing.Point(360, 48);
+            this.lstEmpleados.Size = new System.Drawing.Size(320, 204);
             this.lstEmpleados.SelectedIndexChanged += new System.EventHandler(this.lstEmpleados_SelectedIndexChanged);
             //
             // btnAceptar
@@ -218,6 +227,7 @@ namespace GestionMaterialesConstruccion.Formularios
             this.Controls.Add(this.txtContrasenia);
             this.Controls.Add(this.lblRol);
             this.Controls.Add(this.lblRolValor);
+            this.Controls.Add(this.txtBuscar);
             this.Controls.Add(this.lstEmpleados);
             this.Controls.Add(this.btnAceptar);
             this.Controls.Add(this.btnModificar);
