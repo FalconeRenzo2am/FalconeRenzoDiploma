@@ -15,6 +15,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmMateriales()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             CargarLista();
         }
 

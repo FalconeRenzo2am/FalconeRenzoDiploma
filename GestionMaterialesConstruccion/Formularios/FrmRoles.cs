@@ -17,6 +17,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmRoles()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             CargarPermisos();
             CargarEmpleados();
             CargarLista();

@@ -16,6 +16,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmEmpleados()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             btnCrearRol.Enabled = SesionActual.TienePermiso(PermisosSistema.GestionRoles);
             CargarLista();
         }

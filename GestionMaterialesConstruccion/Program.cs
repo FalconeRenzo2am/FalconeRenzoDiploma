@@ -30,15 +30,29 @@ namespace GestionMaterialesConstruccion
                 return;
             }
 
-            using var frmLogin = new FrmLogin();
-            if (frmLogin.ShowDialog() == DialogResult.OK)
+            try
             {
-                Application.Run(new FrmPrincipal());
+                using var frmLogin = new FrmLogin();
+                if (frmLogin.ShowDialog() == DialogResult.OK)
+                {
+                    Application.Run(new FrmPrincipal());
+                }
+            }
+            catch (Exception ex)
+            {
+                MostrarError(ex);
             }
         }
 
         private static void MostrarError(Exception ex)
         {
+            try
+            {
+                var ruta = System.IO.Path.Combine(AppContext.BaseDirectory, "error_log.txt");
+                System.IO.File.WriteAllText(ruta, DateTime.Now + "\r\n" + (ex?.ToString() ?? "null"));
+            }
+            catch { }
+
             MessageBox.Show(
                 "Ocurrió un error inesperado.\n\n" + ex,
                 "Error",

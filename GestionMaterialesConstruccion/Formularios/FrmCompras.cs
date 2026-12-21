@@ -16,6 +16,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmCompras()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             CargarProveedores();
             CargarLista();
         }

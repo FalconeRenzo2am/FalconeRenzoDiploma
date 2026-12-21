@@ -15,6 +15,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmProveedores()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             cmbTipo.DataSource = Enum.GetValues(typeof(TipoProveedor));
             CargarLista();
         }

@@ -55,6 +55,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmReportes()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
 
             dtpDesde.Value = DateTime.Now.AddMonths(-6);
             dtpHasta.Value = DateTime.Now;

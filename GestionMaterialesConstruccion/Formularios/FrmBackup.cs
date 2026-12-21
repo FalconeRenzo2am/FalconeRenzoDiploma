@@ -14,6 +14,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmBackup()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             CargarGestiones();
             MostrarCarpetaAsignada();
         }

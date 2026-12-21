@@ -8,6 +8,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmPrincipal()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             ActualizarPantalla();
         }
 

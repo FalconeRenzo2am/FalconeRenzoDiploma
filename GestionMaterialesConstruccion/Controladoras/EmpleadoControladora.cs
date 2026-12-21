@@ -21,11 +21,18 @@ namespace GestionMaterialesConstruccion.Controladoras
             var empleado = contexto.Empleados
                 .Include(e => e.Rol)
                     .ThenInclude(r => r.Permisos)
-                .FirstOrDefault(e => e.Email == email && e.Contrasenia == contrasenia);
+                .FirstOrDefault(e => e.Email == email);
 
-            if (empleado != null)
-                SesionActual.IniciarSesion(empleado);
+            // La contraseña debe coincidir EXACTAMENTE (distingue mayúsculas y minúsculas).
+            // Se compara en memoria porque SQL Server, por su colación por defecto, ignora
+            // mayúsculas/minúsculas al comparar texto.
+            if (empleado == null ||
+                !string.Equals(empleado.Contrasenia, contrasenia, StringComparison.Ordinal))
+            {
+                return null;
+            }
 
+            SesionActual.IniciarSesion(empleado);
             return empleado;
         }
 

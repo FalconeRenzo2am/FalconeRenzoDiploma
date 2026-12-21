@@ -29,6 +29,7 @@ namespace GestionMaterialesConstruccion.Controladoras
             ("Materiales",       new[] { "Materiales" }),
             ("Compras",          new[] { "Compras", "DetallesCompra" }),
             ("Clientes",         new[] { "Clientes" }),
+
             ("Ventas",           new[] { "Ventas", "DetallesVenta" }),
             ("Empleados",        new[] { "Empleados" }),
             ("Roles y Permisos", new[] { "Roles", "Permisos", "RolPermiso" }),
@@ -187,25 +188,42 @@ namespace GestionMaterialesConstruccion.Controladoras
 
             try
             {
-                // Borrar primero los hijos (orden inverso al de inserción).
+                // Desactivar temporalmente las restricciones de clave foránea de todas las
+                // tablas, para poder borrar e insertar en cualquier orden y restaurar también
+                // copias parciales sin que una relación bloquee la operación.
+                foreach (var tabla in OrdenInsercion)
+                    EjecutarSql(conexion, transaccion, $"ALTER TABLE [{tabla}] NOCHECK CONSTRAINT ALL;");
+
+                // Borrar el contenido de las tablas incluidas en la copia (hijos primero).
                 foreach (var tabla in OrdenInsercion.Reverse())
                 {
                     if (!tablasPresentes.Contains(tabla)) continue;
                     EjecutarSql(conexion, transaccion, $"DELETE FROM [{tabla}];");
                 }
 
-                // Insertar padres antes que hijos.
+                // Reinsertar los datos de la copia (padres primero).
                 foreach (var tabla in OrdenInsercion)
                 {
                     if (!tablasPresentes.Contains(tabla)) continue;
                     InsertarTabla(conexion, transaccion, tabla, tablasJson.GetProperty(tabla));
                 }
 
+                // Reactivar las restricciones de clave foránea.
+                foreach (var tabla in OrdenInsercion)
+                    EjecutarSql(conexion, transaccion, $"ALTER TABLE [{tabla}] CHECK CONSTRAINT ALL;");
+
                 transaccion.Commit();
             }
-            catch
+            catch (Exception ex)
             {
                 transaccion.Rollback();
+                try
+                {
+                    System.IO.File.AppendAllText(
+                        System.IO.Path.Combine(AppContext.BaseDirectory, "restore_error.txt"),
+                        DateTime.Now + "\r\n" + ex + "\r\n\r\n");
+                }
+                catch { /* el log es solo para diagnóstico */ }
                 throw;
             }
         }

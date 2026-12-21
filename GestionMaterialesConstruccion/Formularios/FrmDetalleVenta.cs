@@ -18,6 +18,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmDetalleVenta(int ventaId)
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
             this.ventaId = ventaId;
             CargarMateriales();
             CargarLista();

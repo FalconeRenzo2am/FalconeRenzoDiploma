@@ -12,6 +12,7 @@ namespace GestionMaterialesConstruccion.Formularios
         public FrmLogin()
         {
             InitializeComponent();
+            TemaVisual.Aplicar(this);
         }
 
         private void btnIngresar_Click(object sender, EventArgs e)
